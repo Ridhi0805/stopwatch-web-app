@@ -1,0 +1,732 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #4ba8f5;
+  --light-blue: #dff3ff;
+  --sky: #eef9ff;
+  --dark-blue: #17345c;
+  --soft-blue: #bfe7ff;
+  --white: #ffffff;
+  --pink: #ff7894;
+  --green: #36c59b;
+}
+
+body {
+  min-height: 100vh;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #ffffff 0%,
+      #eaf7ff 45%,
+      #cdeeff 100%
+    );
+
+  color: var(--dark-blue);
+
+  display: flex;
+  justify-content: center;
+
+  padding: 35px 20px;
+}
+
+
+/* =========================
+   MAIN APP
+========================= */
+
+.app {
+  width: 100%;
+  max-width: 850px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.small-title {
+  color: #78a9cb;
+
+  font-size: 12px;
+
+  letter-spacing: 4px;
+
+  font-weight: 600;
+
+  margin-bottom: 5px;
+}
+
+.header h1 {
+  font-size: 30px;
+
+  color: var(--dark-blue);
+
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 13px;
+  height: 13px;
+
+  border-radius: 50%;
+
+  background: #65c7ff;
+
+  box-shadow:
+    0 0 0 6px rgba(101, 199, 255, 0.15),
+    0 0 15px rgba(101, 199, 255, 0.5);
+}
+
+
+/* =========================
+   STOPWATCH CARD
+========================= */
+
+.stopwatch-card {
+  position: relative;
+  width: 430px;
+  max-width: 100%;
+  min-height:350px ;
+  
+  margin: auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+
+  padding: 20px;
+
+  border-radius: 35px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(215, 241, 255, 0.75)
+    );
+
+  box-shadow:
+    20px 20px 50px rgba(90, 160, 200, 0.2),
+    -15px -15px 35px rgba(255, 255, 255, 0.9);
+
+  overflow: hidden;
+}
+
+
+/* Unique background shape */
+
+.stopwatch-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  border-radius: 42% 58% 63% 37% / 45% 35% 65% 55%;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(135, 213, 255, 0.35),
+      rgba(255, 255, 255, 0.15)
+    );
+
+  transform: rotate(25deg);
+
+  z-index: 0;
+}
+
+
+/* =========================
+   STOPWATCH
+========================= */
+
+.stopwatch {
+  position: relative;
+
+  width: min(220px, 60vw);
+  height: min(220px, 60vw);
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 2;
+}
+
+
+/* =========================
+   OUTER RING
+========================= */
+
+.progress-ring {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  background:
+    conic-gradient(
+      var(--blue) 0deg,
+      var(--blue) 0deg,
+      #d7ebf7 0deg,
+      #d7ebf7 360deg
+    );
+
+  padding: 13px;
+
+  box-shadow:
+    inset 5px 5px 15px rgba(100, 170, 210, 0.25),
+    8px 12px 30px rgba(50, 140, 200, 0.2);
+
+  transition: background 0.1s linear;
+}
+
+
+/* White inner area */
+
+.progress-ring::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 13px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #ffffff 0%,
+      #f2faff 65%,
+      #dff3ff 100%
+    );
+
+  box-shadow:
+    inset 0 0 20px rgba(70, 150, 200, 0.12);
+}
+
+
+/* =========================
+   MARKS
+========================= */
+
+.marks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+
+
+.marks span {
+  position: absolute;
+
+  left: 50%;
+  top: 3px;
+
+  width: 2px;
+  height: 8px;
+
+  background: #72afd4;
+
+  transform-origin:50% 107px;
+    
+  border-radius: 10px;
+}
+
+
+/* Rotate marks */
+
+.marks span:nth-child(1) {
+  transform: translateX(-50%) rotate(0deg);
+}
+
+.marks span:nth-child(2) {
+  transform: translateX(-50%) rotate(30deg);
+}
+
+.marks span:nth-child(3) {
+  transform: translateX(-50%) rotate(60deg);
+}
+
+.marks span:nth-child(4) {
+  transform: translateX(-50%) rotate(90deg);
+}
+
+.marks span:nth-child(5) {
+  transform: translateX(-50%) rotate(120deg);
+}
+
+.marks span:nth-child(6) {
+  transform: translateX(-50%) rotate(150deg);
+}
+
+.marks span:nth-child(7) {
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.marks span:nth-child(8) {
+  transform: translateX(-50%) rotate(210deg);
+}
+
+.marks span:nth-child(9) {
+  transform: translateX(-50%) rotate(240deg);
+}
+
+.marks span:nth-child(10) {
+  transform: translateX(-50%) rotate(270deg);
+}
+
+.marks span:nth-child(11) {
+  transform: translateX(-50%) rotate(300deg);
+}
+
+.marks span:nth-child(12) {
+  transform: translateX(-50%) rotate(330deg);
+}
+
+
+/* =========================
+   TIMER AREA
+========================= */
+
+.timer-area {
+  position: relative;
+
+  z-index: 5;
+
+  text-align: center;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+#status {
+  font-size: 8px;
+
+  letter-spacing: 4px;
+
+  color: var(--blue);
+
+  font-weight: bold;
+
+  margin-bottom: 10px;
+}
+
+
+/* Timer */
+
+.time {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: clamp(26px, 5vw, 42px);
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  color: #132d52;
+}
+
+.time b {
+  color: #74acd0;
+
+  margin: 0 3px;
+}
+
+.time-label {
+  margin-top: 7px;
+
+  font-size: 5px;
+
+  letter-spacing: 3px;
+
+  color: #8aafc8;
+}
+
+
+/* Last lap */
+
+.last-lap {
+  margin-top: 25px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.last-lap span {
+  font-size: 11px;
+
+  letter-spacing: 2px;
+
+  color: #83abc4;
+}
+
+.last-lap strong {
+  font-family: monospace;
+
+  font-size: 16px;
+
+  color: #17345c;
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 10px;
+  width: 330px;
+  max-width:100% ;
+
+  margin: 20px auto 0;
+}
+
+.control {
+  border: none;
+
+  min-height: 65px;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  color: var(--dark-blue);
+
+  font-weight: bold;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 5px;
+
+  cursor: pointer;
+
+  box-shadow:
+    7px 9px 20px rgba(75, 150, 190, 0.18),
+    -5px -5px 15px white;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.control:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    9px 14px 25px rgba(75, 150, 190, 0.25),
+    -5px -5px 15px white;
+}
+
+.control:active {
+  transform: translateY(1px);
+
+  box-shadow:
+    inset 4px 4px 10px rgba(100, 160, 190, 0.2);
+}
+
+.icon {
+  font-size: 17px;
+
+  color: var(--blue);
+}
+
+.control span:last-child {
+  font-size: 9px;
+
+  letter-spacing: 1px;
+}
+
+
+/* Different button colors */
+
+.lap {
+  background:
+    linear-gradient(
+      145deg,
+      #65baff,
+      #318de0
+    );
+
+  color: white;
+
+  box-shadow:
+    7px 9px 20px rgba(40, 130, 210, 0.3);
+}
+
+.lap .icon {
+  color: white;
+}
+
+.reset {
+  color: var(--pink);
+}
+
+.reset .icon {
+  color: var(--pink);
+}
+
+
+/* =========================
+   LAP CARD
+========================= */
+
+.lap-card {
+  margin-top: 25px;
+
+  padding: 10px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    8px 12px 30px rgba(80, 150, 190, 0.15),
+    -5px -5px 15px white;
+}
+
+.lap-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid #d8eaf5;
+
+  color: #5798c5;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+}
+
+.lap-icon {
+  font-size: 18px;
+
+  margin-right: 8px;
+}
+
+#lapCount {
+  font-size: 11px;
+
+  letter-spacing: 1px;
+}
+
+
+/* Lap list */
+
+.lap-list {
+  max-height: 220px;
+
+  overflow-y: auto;
+}
+
+.empty {
+  text-align: center;
+
+  padding: 25px;
+
+  color: #8daabd;
+
+  font-size: 13px;
+}
+
+
+/* Individual lap */
+
+.lap-row {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr 1fr;
+
+  align-items: center;
+
+  padding: 16px 5px;
+
+  border-bottom: 1px solid #e2eff7;
+
+  font-family: monospace;
+}
+
+.lap-number {
+  color: #5b9bc5;
+
+  font-weight: bold;
+}
+
+.lap-split {
+  color: var(--green);
+
+  text-align: center;
+}
+
+.lap-total {
+  color: #17345c;
+
+  text-align: right;
+
+  font-weight: bold;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  margin-top: 22px;
+
+  padding: 16px 25px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.5);
+
+  color: #5da2d4;
+
+  box-shadow:
+    inset 2px 2px 7px rgba(100, 160, 190, 0.08);
+}
+
+footer p {
+  font-size: 13px;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 650px) {
+
+  body {
+    padding: 20px 12px;
+  }
+
+  .header {
+    margin-bottom: 15px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .stopwatch-card {
+    min-height: auto;
+
+    padding: 25px 10px;
+
+    border-radius: 35px;
+  }
+
+  .stopwatch {
+    width: 75vw;
+    height: 75vw;
+  }
+
+  .controls {
+    grid-template-columns:
+      repeat(2, 1fr);
+
+    gap: 12px;
+  }
+
+  .control {
+    min-height: 75px;
+  }
+
+  .lap-row {
+    grid-template-columns:
+      1fr 1fr 1fr;
+
+    font-size: 12px;
+  }
+
+  footer {
+    padding: 13px 20px;
+  }
+}
+
+
+@media (max-width: 380px) {
+
+  .time {
+    font-size: 32px;
+  }
+
+  .time-label {
+    font-size: 8px;
+  }
+
+  .last-lap {
+    margin-top: 18px;
+  }
+
+  .stopwatch {
+    width: 75vw;
+    height: 75vw;
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SkyTime Stopwatch</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <p class="small-title">Stopwatch</p>
+        <h1>SkyTime</h1>
+      </div>
+
+      
+    </header>
+
+
+    <!-- Stopwatch -->
+    <section class="stopwatch-card">
+
+      <div class="stopwatch">
+
+        <!-- Outer progress ring -->
+        <div class="progress-ring">
+          <div class="progress"></div>
+
+          <!-- Minute/second marks -->
+          <div class="marks">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+
+        <!-- Inner display -->
+        <div class="timer-area">
+
+          <p id="status">READY</p>
+
+          <div class="time">
+            <span id="minutes">00</span>
+            <b>:</b>
+            <span id="seconds">00</span>
+            <b>:</b>
+            <span id="milliseconds">00</span>
+          </div>
+
+          <p class="time-label">MIN &nbsp; : &nbsp; SEC &nbsp; : &nbsp; MS</p>
+
+          <div class="last-lap">
+            <span>LAST LAP</span>
+            <strong id="lastLap">00:00:00</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Controls -->
+    <section class="controls">
+
+      <button id="startBtn" class="control start">
+        <span class="icon">▶</span>
+        <span>START</span>
+      </button>
+
+      <button id="pauseBtn" class="control pause">
+        <span class="icon">Ⅱ</span>
+        <span>PAUSE</span>
+      </button>
+
+      <button id="lapBtn" class="control lap">
+        <span class="icon">⚑</span>
+        <span>LAP</span>
+      </button>
+
+      <button id="resetBtn" class="control reset">
+        <span class="icon">↻</span>
+        <span>RESET</span>
+      </button>
+
+    </section>
+
+
+    <!-- Lap records -->
+    <section class="lap-card">
+
+      <div class="lap-header">
+
+        <div>
+          <span class="lap-icon">◷</span>
+          <span>LAP RECORDS</span>
+        </div>
+
+        <span id="lapCount">0 LAPS</span>
+
+      </div>
+
+      <div id="lapList" class="lap-list">
+
+        <div class="empty">
+          No lap records yet
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+      <span>✦</span>
+      <p>Every second counts.</p>
+      <span>♡</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
